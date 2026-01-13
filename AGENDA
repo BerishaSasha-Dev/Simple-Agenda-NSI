@@ -1,0 +1,29 @@
+import json # Bibliothèque pour transformer des listes en texte et inversement
+
+class Agenda:
+    def __init__(self):
+        # On essaie d'ouvrir le fichier existant, sinon on crée une liste vide
+        try:
+            with open("database.json", "r") as file:
+                self.tasks = json.load(file)
+        except:
+            self.tasks = []
+
+    def add_task(self, task_name, task_date):
+        # On crée un dictionnaire (clé: valeur)
+        new_entry = {
+            "name": task_name,
+            "date": task_date
+        }
+        self.tasks.append(new_entry) # On ajoute à la liste
+        self.save() # On enregistre tout de suite
+
+    def save(self):
+        # On écrit la liste dans le fichier JSON
+        with open("database.json", "w") as file:
+            json.dump(self.tasks, file, indent=4)
+        print("Successfully saved to database.json")
+
+# --- TEST DU PROGRAMME ---
+my_app = Agenda()
+my_app.add_task("Réviser Anglais", "2024-05-20")
